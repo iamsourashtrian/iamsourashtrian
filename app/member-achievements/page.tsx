@@ -123,10 +123,9 @@ export default function MemberAchievementsPage() {
           <h2 id="achievement-format-title">Contributor card format</h2>
           <p>
             Add one entry to{" "}
-            <code>data/member-achievements.ts</code> for each contributor. Put
-            their display picture in{" "}
-            <code>public/images/contributors/</code> and use its path in the
-            entry.
+            <code>data/member-achievements.ts</code> for each contributor.
+            Images and contributor names are optional; entries without an image
+            receive a project-style gradient mark.
           </p>
         </div>
         <div className="achievement-format-preview-grid">

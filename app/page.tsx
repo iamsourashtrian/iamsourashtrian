@@ -88,15 +88,11 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <div aria-hidden="true" className="archive-strip">
-        <span>Language, in our own words</span>
+      <nav aria-label="Community directories and resources" className="archive-strip">
+        <Link href="/choultries">Choultry directory</Link>
         <span className="strip-dot">✳</span>
-        <span>Histories passed down</span>
-        <span className="strip-dot">✳</span>
-        <span>Family, place &amp; belonging</span>
-        <span className="strip-dot">✳</span>
-        <span>A future worth remembering</span>
-      </div>
+        <Link href="/sabhas">Global Sabha directory</Link>
+      </nav>
 
       <section aria-labelledby="story-title" className="intro-section" id="Discover">
         <div className="intro-marker">
@@ -120,15 +116,6 @@ export default async function HomePage() {
               </p>
             </div>
             <aside aria-label="Our reason for being" className="intro-aside">
-              <Sparkles
-                aria-hidden="true"
-                className="aside-sparkle"
-                size={19}
-              />
-              <p>
-                A history written in stone. A living record, made richer by
-                everyone who adds to it.
-              </p>
               <span>OUR REASON FOR BEING</span>
             </aside>
           </article>
@@ -151,18 +138,9 @@ export default async function HomePage() {
               </p>
             </div>
             <aside
-              aria-label="What we are heading toward"
+              aria-label="What we're heading toward"
               className="intro-aside"
             >
-              <Sparkles
-                aria-hidden="true"
-                className="aside-sparkle"
-                size={19}
-              />
-              <p>
-                A connected Sourashtra community where we know one another,
-                share our identities, and carry our community spirit forward.
-              </p>
               <span>WHAT WE&apos;RE HEADING TOWARD</span>
             </aside>
           </article>
@@ -182,7 +160,7 @@ export default async function HomePage() {
         <div className="discover-work-copy">
           <h2 id="what-we-do-title">What we do</h2>
           <p>
-            We research Sourashtra culture, language, people, community norms,
+            We research sourashtra culture, language, people, community norms,
             and history to deepen our understanding of who we are and where we
             come from.
           </p>
@@ -194,12 +172,17 @@ export default async function HomePage() {
           </div>
           <div className="discover-how-grid">
             <article className="discover-how-card">
-              <h3>Knowledge into articles</h3>
+              <h3>Knowledge into actions</h3>
               <p>
                 We gain knowledge about our culture, language, people, norms,
-                and history, then share it as website articles so anyone with
+                and history, then share it as articles or feature so anyone with
                 questions can explore what our community has learned.
               </p>
+              <div className="discover-how-actions">
+                <a className="discover-contact-link" href="/gotras" target="_blank">
+                  Explore 64 gotras and its meaning <ArrowRight aria-hidden="true" size={14} />
+                </a>
+              </div>
             </article>
             <article className="discover-how-card">
               <h3>Contribution that supports your growth</h3>
@@ -209,6 +192,11 @@ export default async function HomePage() {
                 contribute to the website through GitHub; technical work can
                 showcase your skills and support your career.
               </p>
+              <div className="discover-how-actions">
+                <a className="discover-contact-link" href="#registration-overview">
+                  Join us <ArrowRight aria-hidden="true" size={14} />
+                </a>
+              </div>
             </article>
             <article className="discover-how-card">
               <h3>Everyone is welcome</h3>
@@ -219,9 +207,6 @@ export default async function HomePage() {
                 so we can grow together.
               </p>
               <div className="discover-how-actions">
-                <a className="discover-contact-link" href="#registration-overview">
-                  Join us <ArrowRight aria-hidden="true" size={14} />
-                </a>
                 <a className="discover-contact-link" href="#community-feedback">
                   Share an idea <ArrowRight aria-hidden="true" size={14} />
                 </a>
@@ -315,6 +300,13 @@ export default async function HomePage() {
                   Language, family histories, research, community initiatives,
                   digital resources, software tools, and more.
                 </p>
+                <Link
+                  className="guidance-link"
+                  href="/non-technical-contributing"
+                >
+                  Non-technical contribution guide
+                  <ArrowRight aria-hidden="true" size={14} />
+                </Link>
               </div>
             </div>
           </div>
@@ -353,12 +345,12 @@ export default async function HomePage() {
               >
                 Join the community <ArrowRight size={15} />
               </Link>
-              {/* <Link
+              <Link
                 className="button button-outline contribute-cta"
                 href="/member-achievements"
               >
-                See members’ achievements <Award aria-hidden="true" size={15} />
-              </Link> */}
+                Member achievements <Award aria-hidden="true" size={15} />
+              </Link>
               {/* <Link
                 className="button button-outline contribute-cta"
                 href="/technical-contributing"

@@ -27,22 +27,22 @@ const branches = [
       "The stable version of the website. Only merge reviewed and tested changes here; configure Vercel to deploy this branch to the live site.",
   },
   {
-    name: "develop",
-    label: "Integration",
+    name: "staging",
+    label: "Staging",
     description:
-      "The shared place to combine finished features and check that they work together before a production release.",
+      "The shared pre-production branch for combining reviewed changes and testing them before a production release.",
   },
   {
     name: "feature/*",
     label: "New work",
     description:
-      "A short-lived branch for one change, such as feature/language-search. Create it from develop and open a pull request back to develop.",
+      "A short-lived branch for one change, such as feature/language-search. Create it from staging and open a pull request back to staging.",
   },
   {
     name: "release/*",
     label: "Optional release",
     description:
-      "A temporary branch for final checks before a release, such as release/1.2.0. Small teams can skip this and merge develop to main when ready.",
+      "A temporary branch for final checks before a release, such as release/1.2.0. Small teams can skip this and merge staging to main when ready.",
   },
 ];
 
@@ -136,13 +136,13 @@ export default function TechnicalContributingPage() {
           <p className="technical-section-intro">
             Think of a branch as a separate workspace for changes. Keep the
             live site on <code>main</code>, combine work on{" "}
-            <code>develop</code>, and make each change on its own short-lived
+            <code>staging</code>, and make each change on its own short-lived
             branch.
           </p>
           <div className="technical-branch-flow" aria-label="Branch flow">
             <span>feature/*</span>
             <ArrowRight aria-hidden="true" size={16} />
-            <span>develop</span>
+            <span>staging</span>
             <ArrowRight aria-hidden="true" size={16} />
             <span>release/* (optional)</span>
             <ArrowRight aria-hidden="true" size={16} />
@@ -162,7 +162,7 @@ export default function TechnicalContributingPage() {
           </div>
           <div className="technical-tip">
             <strong>For a small team:</strong> release branches are optional.
-            Start with <code>feature/* → develop → main</code>. If this
+            Start with <code>feature/* → staging → main</code>. If this
             repository uses different branch names later, follow the names
             shown in GitHub.
           </div>
@@ -170,7 +170,7 @@ export default function TechnicalContributingPage() {
             <strong>Urgent production fix:</strong> create{" "}
             <code>hotfix/short-description</code> from <code>main</code>, open a
             pull request to <code>main</code>, then merge the fix back into{" "}
-            <code>develop</code> so it is not lost in the next release.
+            <code>staging</code> so it is not lost in the next release.
           </div>
         </section>
 
@@ -210,7 +210,7 @@ export default function TechnicalContributingPage() {
                 <h3>Make one focused branch</h3>
                 <p>
                   Start from the agreed base branch (recommended:{" "}
-                  <code>develop</code>) and name your branch for the change.
+                  <code>staging</code>) and name your branch for the change.
                   Keep the pull request small enough to understand and review.
                 </p>
               </div>
@@ -221,9 +221,9 @@ export default function TechnicalContributingPage() {
                 <h3>Check, push, and open a pull request</h3>
                 <p>
                   Run the checks below. Push your branch, open a pull request
-                  with <code>develop</code> as its base, and describe what you
+                  with <code>staging</code> as its base, and describe what you
                   changed and how you tested it. For a fork, choose the
-                  project&apos;s <code>develop</code> as the base branch in
+                  project&apos;s <code>staging</code> as the base branch in
                   GitHub.
                 </p>
               </div>
@@ -248,8 +248,8 @@ npm ci
 npm run dev
 
 # Before starting a change (for collaborators)
-git switch develop
-git pull origin develop
+git switch staging
+git pull origin staging
 git switch -c feature/short-description
 
 # Before opening your pull request
@@ -265,18 +265,18 @@ git push -u origin feature/short-description`}</code>
           <p className="technical-code-note">
             For a fork, <code>origin</code> is your personal copy. Push the
             feature branch there, then create the pull request against the
-            project owner&apos;s <code>develop</code> branch. Do not commit{" "}
+            project owner&apos;s <code>staging</code> branch. Do not commit{" "}
             <code>.env</code>, <code>node_modules</code>, or <code>.next</code>.
           </p>
           <p className="technical-code-note">
             If you are contributing from a fork, use the project as the{" "}
             <code>upstream</code> remote and branch from its latest{" "}
-            <code>develop</code>:
+            <code>staging</code>:
           </p>
           <pre className="technical-code">
             <code>{`git remote add upstream <original-repository-url>
 git fetch upstream
-git switch -c feature/short-description upstream/develop
+git switch -c feature/short-description upstream/staging
 git push -u origin feature/short-description`}</code>
           </pre>
         </section>
@@ -289,12 +289,12 @@ git push -u origin feature/short-description`}</code>
           <h2 id="release-title">Development, preview, and production</h2>
           <div className="technical-release-grid">
             <article>
-              <span>1 · DEVELOP</span>
-              <h3>Merge reviewed work into develop</h3>
+              <span>1 · STAGE</span>
+              <h3>Merge reviewed work into staging</h3>
               <p>
-                The team combines features here. If Vercel is connected, use
-                its preview deployments to check changes without affecting the
-                live site.
+                The team combines features here. Use the staging deployment
+                or Vercel preview to check changes without affecting the live
+                site.
               </p>
             </article>
             <article>
@@ -303,15 +303,15 @@ git push -u origin feature/short-description`}</code>
               <p>
                 Optionally create a release branch, review the Vercel preview,
                 and fix only release-blocking issues. Otherwise, test the
-                <code>develop</code> preview directly. After release, merge
-                release fixes back into <code>develop</code>.
+                <code>staging</code> deployment directly. After release, merge
+                release fixes back into <code>staging</code>.
               </p>
             </article>
             <article>
               <span>3 · PUBLISH</span>
               <h3>Merge into main</h3>
               <p>
-                Open a pull request from <code>develop</code> (or the release
+                Open a pull request from <code>staging</code> (or the release
                 branch) to <code>main</code>. After checks and review, merging
                 to the configured production branch publishes the live site
                 through Vercel.
@@ -345,7 +345,7 @@ git push -u origin feature/short-description`}</code>
               <strong>Good setup order:</strong> push the code to GitHub →
               connect the repository to Vercel → set <code>main</code> as the
               production branch → add pull-request checks → protect{" "}
-              <code>main</code> and <code>develop</code> → enable Dependabot and
+              <code>main</code> and <code>staging</code> → enable Dependabot and
               secret protection.
             </p>
           </div>

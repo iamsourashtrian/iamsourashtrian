@@ -48,6 +48,48 @@ function ContactDetails({
   );
 }
 
+function AchievementMark({
+  achievement,
+  className,
+}: {
+  achievement: MemberAchievement;
+  className: string;
+}) {
+  if (achievement.image) {
+    return (
+      <span className={className}>
+        <Image
+          alt=""
+          fill
+          sizes={
+            className === "achievement-dialog-photo"
+              ? "(max-width: 600px) 100vw, 360px"
+              : "(max-width: 600px) 72px, (max-width: 820px) 84px, 100px"
+          }
+          src={achievement.image}
+        />
+      </span>
+    );
+  }
+
+  const initials = achievement.achievementName
+    .split(/[\s-]+/)
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
+  return (
+    <span
+      aria-hidden="true"
+      className={`${className} achievement-project-mark`}
+      data-project={achievement.id}
+    >
+      <span>{initials}</span>
+    </span>
+  );
+}
+
 export default function MemberAchievementsGrid({
   achievements,
 }: {
@@ -79,19 +121,21 @@ export default function MemberAchievementsGrid({
             onClick={() => setSelectedAchievement(achievement)}
             type="button"
           >
-            <span className="member-achievement-photo">
-              <Image
-                alt=""
-                fill
-                sizes="(max-width: 600px) 72px, (max-width: 820px) 84px, 100px"
-                src={achievement.image}
-              />
-            </span>
+            <AchievementMark
+              achievement={achievement}
+              className="member-achievement-photo"
+            />
             <span className="member-achievement-copy">
-              <span className="section-eyebrow">COMMUNITY CONTRIBUTOR</span>
-              <span className="member-achievement-contributor">
-                {achievement.contributorName}
+              <span className="section-eyebrow">
+                {achievement.contributorName
+                  ? "COMMUNITY CONTRIBUTOR"
+                  : "COMMUNITY PROJECT"}
               </span>
+              {achievement.contributorName && (
+                <span className="member-achievement-contributor">
+                  {achievement.contributorName}
+                </span>
+              )}
               <span className="member-achievement-name">
                 {achievement.achievementName}
               </span>
@@ -125,20 +169,23 @@ export default function MemberAchievementsGrid({
             >
               <X aria-hidden="true" size={19} />
             </button>
-            <div className="achievement-dialog-photo">
-              <Image
-                alt={`${selectedAchievement.contributorName} display picture`}
-                fill
-                sizes="(max-width: 600px) 100vw, 360px"
-                src={selectedAchievement.image}
-              />
-            </div>
+            <AchievementMark
+              achievement={selectedAchievement}
+              className="achievement-dialog-photo"
+            />
             <div className="achievement-dialog-copy">
-              <span className="feature-eyebrow">COMMUNITY CONTRIBUTOR</span>
+              <span className="feature-eyebrow">
+                {selectedAchievement.contributorName
+                  ? "COMMUNITY CONTRIBUTOR"
+                  : "COMMUNITY PROJECT"}
+              </span>
               <h2 id="achievement-dialog-title">
-                {selectedAchievement.contributorName}
+                {selectedAchievement.contributorName ??
+                  selectedAchievement.achievementName}
               </h2>
-              <h3>{selectedAchievement.achievementName}</h3>
+              {selectedAchievement.contributorName && (
+                <h3>{selectedAchievement.achievementName}</h3>
+              )}
               <p>{selectedAchievement.description}</p>
               <ContactDetails achievement={selectedAchievement} linked />
               {selectedAchievement.url && (

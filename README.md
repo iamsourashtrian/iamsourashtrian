@@ -39,10 +39,12 @@ npm start
 | `app/` | Next.js routes and page layouts |
 | `app/stories/[slug]/` | Individual story pages |
 | `app/discover/` | Story discovery page |
+| `app/gotras/` | Gotra directory and individual gotra pages |
 | `app/books/` | PDF download/view route |
 | `components/` | Shared UI components |
 | `content/articles/` | Community stories in MDX |
 | `data/member-achievements.ts` | Member achievement entries |
+| `data/gotras.ts` | Gotra names and ghanam groupings |
 | `lib/articles.ts` | Article metadata and loading helpers |
 | `public/images/` | Images served directly by the site |
 
@@ -52,17 +54,23 @@ production.
 
 ## Contributing
 
-For code changes, make a focused branch, test locally, and open a pull request.
-The branch plan used by the site's technical guide is `feature/*` to `develop`
-to `main`; confirm the repository's current branch settings with the
-maintainer before opening a pull request. Only changes merged to the branch
-configured for production in Vercel should update the live site.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before making a change. Use a short-lived
+focused branch, test locally, and open a pull request. The standard integration
+flow is:
+
+```text
+feature/*, content/*, update/*, fix/*, docs/* -> staging -> main
+```
+
+Confirm the repository's current branch settings and pull-request requirements
+with the maintainer. Only changes merged to the branch configured for
+production in Vercel should update the live website.
 
 Example:
 
 ```bash
-git switch develop
-git pull origin develop
+git switch staging
+git pull origin staging
 git switch -c feature/short-description
 
 # Make and test your change, then:
