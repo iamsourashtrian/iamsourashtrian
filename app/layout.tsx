@@ -71,8 +71,12 @@ export default function RootLayout({
             </div>
             <nav aria-label="Footer navigation" className="footer-nav">
               <Link href="/#Discover">Discover</Link>
+              <Link href="/gotras">Gotras</Link>
+              <Link href="/choultries">Choultries</Link>
+              <Link href="/sabhas">Sabhas</Link>
               <Link href="/#principles">Our Principles</Link>
               <Link href="/#contribute">Contribute</Link>
+              <Link href="/non-technical-contributing">Share knowledge</Link>
               <Link href="/technical-contributing">Technical guide</Link>
               <Link href="/#registration-overview">Join us</Link>
               <Link href="/#community-feedback">Contact</Link>
