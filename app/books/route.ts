@@ -2,7 +2,6 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 export const runtime = "nodejs";
-export const dynamic = "force-static";
 
 export async function GET() {
   const file = path.join(
@@ -10,7 +9,8 @@ export async function GET() {
     "Books",
     "Sourashtra Gotra Kando .pdf",
   );
-  const book = await readFile(file);
+  const book = await readFile(file).catch(() => null);
+  if (!book) return new Response("Book not found", { status: 404 });
 
   return new Response(new Uint8Array(book), {
     headers: {
