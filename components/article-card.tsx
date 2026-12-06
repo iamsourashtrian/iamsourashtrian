@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
-import type { Article } from "@/lib/articles";
+import type { ArticleSummary } from "@/lib/articles";
 
 export default function ArticleCard({
   article,
   featured = false,
 }: {
-  article: Article;
+  article: ArticleSummary;
   featured?: boolean;
 }) {
   return (

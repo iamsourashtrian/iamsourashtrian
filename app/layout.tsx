@@ -4,9 +4,13 @@ import Link from "next/link";
 import Script from "next/script";
 import SiteHeader from "@/components/site-header";
 import SunMark from "@/components/sun-mark";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  alternates: { canonical: "./" },
+  robots: { index: true, follow: true },
   title: {
     default: "Sourashtra — A Community Archive",
     template: "%s — Sourashtra",
@@ -19,6 +23,12 @@ export const metadata: Metadata = {
       "A community archive for the histories, language, and stories of Sourashtra.",
     siteName: "Sourashtra",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sourashtra — A Community Archive",
+    description:
+      "A community archive for the histories, language, and stories of Sourashtra.",
   },
 };
 

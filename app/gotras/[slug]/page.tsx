@@ -8,6 +8,8 @@ type GotraPageProps = {
   params: Promise<{ slug: string }>;
 };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return gotras.map((gotra) => ({ slug: gotra.slug }));
 }

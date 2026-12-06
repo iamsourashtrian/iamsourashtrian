@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import ArticleExplorer from "@/components/article-explorer";
-import { getArticles } from "@/lib/articles";
+import { getArticles, toSummary } from "@/lib/articles";
 
 export const metadata: Metadata = {
   title: "Our principles",
@@ -9,7 +9,9 @@ export const metadata: Metadata = {
 };
 
 export default async function DiscoverPage() {
-  const articles = (await getArticles()).filter((article) => article.listed);
+  const articles = (await getArticles())
+    .filter((article) => article.listed)
+    .map(toSummary);
 
   return (
     <section

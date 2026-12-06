@@ -10,7 +10,7 @@ archive listings.
 ### Requirements
 
 - Node.js 20 LTS (recommended)
-- npm
+- pnpm
 - Git
 
 ### Run locally
@@ -18,18 +18,18 @@ archive listings.
 ```bash
 git clone https://github.com/iamsourashtrian/iamsourashtrian.git
 cd iamsourashtrian
-npm ci
-npm run dev
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000). To check a production
 build locally, run:
 
 ```bash
-npm run lint
+pnpm lint
 npx tsc --noEmit
-npm run build
-npm start
+pnpm build
+pnpm start
 ```
 
 ## Project structure

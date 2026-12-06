@@ -14,7 +14,7 @@ private image or contact information without explicit permission.
 Requirements:
 
 - Node.js 20 LTS or a newer supported LTS release
-- npm
+- pnpm
 - Git
 - A GitHub account
 
@@ -23,8 +23,8 @@ Install and run the project:
 ```bash
 git clone https://github.com/iamsourashtrian/iamsourashtrian.git
 cd iamsourashtrian
-npm ci
-npm run dev
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
 Open `http://localhost:3000`.
@@ -117,10 +117,10 @@ An `.env.example` file may be committed when real values are removed.
 Run all applicable checks:
 
 ```bash
-npm run lint
+pnpm lint
 npx tsc --noEmit
-npm run build
-npm run dev
+pnpm build
+pnpm dev
 ```
 
 For a visual or navigation change, open `http://localhost:3000` and test both
@@ -286,7 +286,7 @@ tooling/add-github-actions
 ```
 
 Keep dependency changes separate from content or feature work. Describe the
-upgrade and test `npm ci`, lint, TypeScript, and the production build.
+upgrade and test `pnpm install --frozen-lockfile`, lint, TypeScript, and the production build.
 
 ## Hotfixes
 
