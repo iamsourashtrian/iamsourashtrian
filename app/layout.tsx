@@ -1,11 +1,30 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { DM_Sans, Playfair_Display } from "next/font/google";
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import SunMark from "@/components/sun-mark";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-dm-sans",
+});
+
+const playfairDisplay = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-playfair-display",
+});
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  alternates: { canonical: "./" },
+  robots: { index: true, follow: true },
   title: {
     default: "Sourashtra — A Community Archive",
     template: "%s — Sourashtra",
@@ -19,6 +38,12 @@ export const metadata: Metadata = {
     siteName: "Sourashtra",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sourashtra — A Community Archive",
+    description:
+      "A community archive for the histories, language, and stories of Sourashtra.",
+  },
 };
 
 export default function RootLayout({
@@ -27,19 +52,10 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <link href="https://fonts.googleapis.com" rel="preconnect" />
-        <link
-          crossOrigin="anonymous"
-          href="https://fonts.gstatic.com"
-          rel="preconnect"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html
+      className={`${dmSans.variable} ${playfairDisplay.variable}`}
+      lang="en"
+    >
       <body>
         <div className="site-shell">
           <div className="announcement">

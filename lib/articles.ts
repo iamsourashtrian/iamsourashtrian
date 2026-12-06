@@ -2,6 +2,7 @@ import "server-only";
 
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import { cache } from "react";
 import matter from "gray-matter";
 
 export type Article = {
@@ -20,7 +21,7 @@ export type Article = {
 
 const articlesDirectory = path.join(process.cwd(), "content", "articles");
 
-export async function getArticles(): Promise<Article[]> {
+export const getArticles = cache(async (): Promise<Article[]> => {
   const files = (await readdir(articlesDirectory)).filter((file) =>
     file.endsWith(".mdx"),
   );
@@ -48,6 +49,12 @@ export async function getArticles(): Promise<Article[]> {
   );
 
   return articles.sort((a, b) => b.date.localeCompare(a.date));
+});
+
+export type ArticleSummary = Omit<Article, "body">;
+
+export function toSummary({ body: _body, ...summary }: Article): ArticleSummary {
+  return summary;
 }
 
 export async function getArticle(slug: string): Promise<Article | undefined> {

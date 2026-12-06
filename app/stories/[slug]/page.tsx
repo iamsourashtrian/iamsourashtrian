@@ -11,6 +11,8 @@ type StoryPageProps = {
   params: Promise<{ slug: string }>;
 };
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const articles = await getArticles();
   return articles.map((article) => ({ slug: article.slug }));

@@ -3,12 +3,12 @@
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import ArticleCard from "@/components/article-card";
-import type { Article } from "@/lib/articles";
+import type { ArticleSummary } from "@/lib/articles";
 
 export default function ArticleExplorer({
   articles,
 }: {
-  articles: Article[];
+  articles: ArticleSummary[];
 }) {
   const [category, setCategory] = useState("Everything");
   const [search, setSearch] = useState("");
