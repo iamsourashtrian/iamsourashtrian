@@ -100,6 +100,8 @@ export default async function HomePage() {
         <Link className="font-sans text-[14px] font-semibold not-italic text-moss transition-colors hover:text-clay hover:underline hover:underline-offset-[3px]" href="/sabhas">Global Sabha directory</Link>
         <span className="text-[10px] not-italic text-clay">✳</span>
         <Link className="font-sans text-[14px] font-semibold not-italic text-moss transition-colors hover:text-clay hover:underline hover:underline-offset-[3px]" href="/vocabulary">Sourashtra vocabulary</Link>
+        <span className="text-[10px] not-italic text-clay">✳</span>
+        <Link className="font-sans text-[14px] font-semibold not-italic text-moss transition-colors hover:text-clay hover:underline hover:underline-offset-[3px]" href="/research">Sourashtra research</Link>
       </nav>
 
       <section
