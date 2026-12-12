@@ -13,6 +13,7 @@ export const staticRoutes = [
   "/choultries",
   "/sabhas",
   "/books",
+  "/hall-of-fame",
   "/member-achievements",
   "/non-technical-contributing",
   "/technical-contributing",
