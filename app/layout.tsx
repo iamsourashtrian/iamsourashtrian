@@ -67,7 +67,8 @@ export default function RootLayout({
           </div>
           <SiteHeader />
           <main>{children}</main>
-          <footer className="grid grid-cols-[minmax(220px,.8fr)_1.3fr] items-start gap-x-12 gap-y-6 border-t border-line px-[clamp(24px,7.15vw,112px)] pt-[35px] pb-[25px] max-[820px]:grid-cols-1 max-[820px]:gap-[18px] max-[820px]:px-[5vw] max-[600px]:px-[23px] max-[600px]:pt-[27px] max-[600px]:pb-[22px]" id="about">
+          <footer className="border-t border-line px-[clamp(24px,7.15vw,112px)] pt-[38px] pb-[22px] max-[820px]:px-[5vw] max-[600px]:px-[23px] max-[600px]:pt-[30px]" id="about">
+            <div className="grid grid-cols-[minmax(220px,1.35fr)_repeat(3,minmax(130px,.65fr))] items-start gap-x-10 gap-y-8 max-[820px]:grid-cols-2 max-[600px]:grid-cols-1 max-[600px]:gap-y-7">
             <div>
               <Link
                 aria-label="I am sourashtrian home"
@@ -87,20 +88,33 @@ export default function RootLayout({
                 generations to come.
               </p>
             </div>
-            <nav aria-label="Footer navigation" className="flex flex-wrap justify-end gap-x-[22px] gap-y-3 max-[820px]:justify-start">
-              <Link className="text-[13px] text-moss hover:underline hover:underline-offset-4" href="/#Discover">Discover</Link>
+            <nav aria-label="Explore" className="grid content-start gap-[9px]">
+              <h2 className="mb-1 text-[11px] font-semibold tracking-[.13em] text-clay">EXPLORE</h2>
+              <Link className="text-[13px] text-moss hover:underline hover:underline-offset-4" href="/discover">Stories &amp; principles</Link>
               <Link className="text-[13px] text-moss hover:underline hover:underline-offset-4" href="/gotras">Gotras</Link>
               <Link className="text-[13px] text-moss hover:underline hover:underline-offset-4" href="/choultries">Choultries</Link>
               <Link className="text-[13px] text-moss hover:underline hover:underline-offset-4" href="/sabhas">Sabhas</Link>
-              <Link className="text-[13px] text-moss hover:underline hover:underline-offset-4" href="/vocabulary">Sourashtra vocabulary</Link>
-              <Link className="text-[13px] text-moss hover:underline hover:underline-offset-4" href="/#principles">Our Principles</Link>
-              <Link className="text-[13px] text-moss hover:underline hover:underline-offset-4" href="/#contribute">Contribute</Link>
+              <Link className="text-[13px] text-moss hover:underline hover:underline-offset-4" href="/vocabulary">Vocabulary</Link>
+            </nav>
+            <nav aria-label="Community" className="grid content-start gap-[9px]">
+              <h2 className="mb-1 text-[11px] font-semibold tracking-[.13em] text-clay">COMMUNITY</h2>
+              <Link className="text-[13px] text-moss hover:underline hover:underline-offset-4" href="/books">Book library</Link>
+              <Link className="text-[13px] text-moss hover:underline hover:underline-offset-4" href="/hall-of-fame">Hall of fame</Link>
+              <Link className="text-[13px] text-moss hover:underline hover:underline-offset-4" href="/member-achievements">Member achievements</Link>
               <Link className="text-[13px] text-moss hover:underline hover:underline-offset-4" href="/non-technical-contributing">Share knowledge</Link>
               <Link className="text-[13px] text-moss hover:underline hover:underline-offset-4" href="/technical-contributing">Technical guide</Link>
-              <Link className="text-[13px] text-moss hover:underline hover:underline-offset-4" href="/#registration-overview">Join us</Link>
-              <Link className="text-[13px] text-moss hover:underline hover:underline-offset-4" href="/#community-feedback">Contact</Link>
             </nav>
-            <p className="col-span-full m-0 border-t border-line pt-[14px] text-[11px] leading-[1.7] text-[#77736b]">
+            <nav aria-label="Legal and contact" className="grid content-start gap-[9px]">
+              <h2 className="mb-1 text-[11px] font-semibold tracking-[.13em] text-clay">LEGAL &amp; CONTACT</h2>
+              <Link className="text-[13px] text-moss hover:underline hover:underline-offset-4" href="/privacy-policy">Privacy policy</Link>
+              <Link className="text-[13px] text-moss hover:underline hover:underline-offset-4" href="/terms-and-conditions">Terms &amp; conditions</Link>
+              <Link className="text-[13px] text-moss hover:underline hover:underline-offset-4" href="/acceptable-use-policy">Acceptable use</Link>
+              <Link className="text-[13px] text-moss hover:underline hover:underline-offset-4" href="/data-retention-policy">Data retention</Link>
+              <Link className="text-[13px] text-moss hover:underline hover:underline-offset-4" href="/#community-feedback">Contact us</Link>
+            </nav>
+            </div>
+            <div className="mt-8 flex items-end justify-between gap-5 border-t border-line pt-4 max-[600px]:flex-col max-[600px]:items-start">
+            <p className="m-0 max-w-[620px] text-[11px] leading-[1.7] text-[#77736b]">
               Somnath Temple photo by{" "}
               <a className="text-moss underline underline-offset-2" href="https://commons.wikimedia.org/wiki/File:Somanath_mandir_(cropped).jpg">
                 B. SurajPatro1997
@@ -111,9 +125,15 @@ export default function RootLayout({
               </a>
               .
             </p>
-            <span className="col-span-full text-[11px] tracking-[.12em] text-muted">
-              MADE FOR THE COMMUNITY, WITH CARE.
-            </span>
+            <div className="shrink-0 text-right max-[600px]:text-left">
+              <span className="block text-[11px] tracking-[.12em] text-muted">
+                © 2026 I AM SOURASHTRIAN
+              </span>
+              <span className="mt-1 block text-[10px] tracking-[.1em] text-muted">
+                MADE FOR THE COMMUNITY, WITH CARE.
+              </span>
+            </div>
+            </div>
           </footer>
         </div>
       </body>

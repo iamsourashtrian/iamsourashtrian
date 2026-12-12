@@ -16,4 +16,8 @@ export const staticRoutes = [
   "/member-achievements",
   "/non-technical-contributing",
   "/technical-contributing",
+  "/privacy-policy",
+  "/terms-and-conditions",
+  "/acceptable-use-policy",
+  "/data-retention-policy",
 ];
