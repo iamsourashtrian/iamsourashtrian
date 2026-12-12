@@ -1,0 +1,168 @@
+export type HallOfFameEraId =
+  | "ancient-guild-roots"
+  | "devotional-literary-pioneers"
+  | "modern-public-cultural-icons";
+
+export type HallOfFameEntry = {
+  id: string;
+  era: HallOfFameEraId;
+  name: string;
+  period: string;
+  contribution: string;
+  image?: string;
+  imageAlt?: string;
+  imageSourceUrl?: string;
+  imageCredit?: string;
+};
+
+export const hallOfFameEras: {
+  id: HallOfFameEraId;
+  title: string;
+}[] = [
+  { id: "ancient-guild-roots", title: "Ancient & guild roots" },
+  {
+    id: "devotional-literary-pioneers",
+    title: "Devotional & literary pioneers",
+  },
+  {
+    id: "modern-public-cultural-icons",
+    title: "Modern public & cultural icons",
+  },
+];
+
+export const hallOfFameEntries: HallOfFameEntry[] = [
+  {
+    id: "vatsabhatti",
+    era: "ancient-guild-roots",
+    name: "Vatsabhatti",
+    period: "5th century CE",
+    contribution:
+      "Silk-weavers’ guild poet who composed the Sanskrit verses of the 473 CE Mandsaur (Dashapura) inscription under Kumaragupta I, recording the guild’s migration from Lata and Sun temple construction and repair.",
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/c/c6/473_CE%2C_Mandsaur_inscription_of_the_Silk_Weavers_Guild%2C_now_at_Gujri_Mahal_Gwalior%2C_Madhya_Pradesh.jpg",
+    imageAlt: "The 473 CE Mandsaur silk-weavers' guild inscription",
+    imageSourceUrl:
+      "https://commons.wikimedia.org/wiki/File:473_CE,_Mandsaur_inscription_of_the_Silk_Weavers_Guild,_now_at_Gujri_Mahal_Gwalior,_Madhya_Pradesh.jpg",
+    imageCredit: "Ms Sarah Welch · CC0",
+  },
+  {
+    id: "sourashtra-guilds",
+    era: "ancient-guild-roots",
+    name: "Guild leaders, Goundans, Soulins & silk weavers",
+    period: "Across centuries",
+    contribution:
+      "Silk-weaving guilds sustained craft, economic independence and temple patronage through southward migration; Goundans (chiefs), Soulins (elders), Voyduns (physicians) and Bhoutuls (religious leaders) guided community life and resolved disputes.",
+  },
+  {
+    id: "venkataramana-bhagavathar",
+    era: "devotional-literary-pioneers",
+    name: "Venkataramana Bhagavathar",
+    period: "1781–1874",
+    contribution:
+      "Devotional figure and direct disciple of Saint Thyagaraja who helped anchor Sourashtra spiritual and musical traditions in the south.",
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/0/03/Srimad_Venkataramana_Bhagavathar.jpg",
+    imageAlt: "India Post stamp depicting Venkataramana Bhagavathar",
+    imageSourceUrl:
+      "https://commons.wikimedia.org/wiki/File:Srimad_Venkataramana_Bhagavathar.jpg",
+    imageCredit: "India Post · public domain",
+  },
+  {
+    id: "natana-gopala-nayaki-svamikal",
+    era: "devotional-literary-pioneers",
+    name: "Natana Gopāla Nāyaki Svāmikal",
+    period: "1843–1914 · born Ramabadran",
+    contribution:
+      "Vaishnava poet, mystic and performer from Madurai whose work remains part of the community’s devotional and cultural legacy.",
+  },
+  {
+    id: "tm-ramarai",
+    era: "devotional-literary-pioneers",
+    name: "T. M. Ramarai",
+    period: "Active early 20th century · 1908",
+    contribution:
+      "Sourashtra author and script advocate whose Vachana Ramayana and other works advanced Sourashtra as a literary language.",
+  },
+  {
+    id: "sankhu-ram",
+    era: "devotional-literary-pioneers",
+    name: "Sankhu Ram",
+    period: "1907–1976",
+    contribution:
+      "Sourashtra poet known for translating the Tirukkural into Sourashtra, enriching its cross-linguistic literary heritage.",
+  },
+  {
+    id: "nmr-subbaraman",
+    era: "modern-public-cultural-icons",
+    name: "N. M. R. Subbaraman",
+    period: "1905–1983",
+    contribution:
+      "Freedom fighter and Tamil politician who brought community representation into the independence movement and public administration.",
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/f/fe/NMR_Subbaraman_2005_stamp_of_India.jpg",
+    imageAlt: "India Post stamp depicting N. M. R. Subbaraman",
+    imageSourceUrl:
+      "https://commons.wikimedia.org/wiki/File:NMR_Subbaraman_2005_stamp_of_India.jpg",
+    imageCredit: "India Post · Government Open Data License – India",
+  },
+  {
+    id: "mv-venkatram",
+    era: "modern-public-cultural-icons",
+    name: "M. V. Venkatram",
+    period: "1920–2000",
+    contribution:
+      "Tamil writer honored with the Sahitya Akademi Award for his novel Kathukal.",
+    image: "https://upload.wikimedia.org/wikipedia/commons/4/43/MVVenkatram.jpg",
+    imageAlt: "Portrait of writer M. V. Venkatram",
+    imageSourceUrl: "https://commons.wikimedia.org/wiki/File:MVVenkatram.jpg",
+    imageCredit: "Mr.Sarcastic · CC BY-SA 4.0",
+  },
+  {
+    id: "tm-soundararajan",
+    era: "modern-public-cultural-icons",
+    name: "T. M. Soundararajan",
+    period: "1924–2013",
+    contribution:
+      "Iconic Tamil playback singer whose voice became a landmark in South Indian music and cinema.",
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/3/39/TM_Soundararajan_2016_stamp_of_India.jpg",
+    imageAlt: "India Post stamp depicting T. M. Soundararajan",
+    imageSourceUrl:
+      "https://commons.wikimedia.org/wiki/File:TM_Soundararajan_2016_stamp_of_India.jpg",
+    imageCredit: "India Post · Government Open Data License – India",
+  },
+  {
+    id: "pv-narasimha-bharathi",
+    era: "modern-public-cultural-icons",
+    name: "P. V. Narasimha Bharathi",
+    period: "1924–1978",
+    contribution: "Tamil film actor whose work helped shape early South Indian cinema.",
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/9/9c/PVNarasimmabharathi.jpg",
+    imageAlt: "P. V. Narasimha Bharathi in a 1948 magazine portrait",
+    imageSourceUrl:
+      "https://commons.wikimedia.org/wiki/File:PVNarasimmabharathi.jpg",
+    imageCredit: "Pesum Padam · public domain",
+  },
+  {
+    id: "kaka-radhakrishnan",
+    era: "modern-public-cultural-icons",
+    name: "Kaka Radhakrishnan",
+    period: "1925–2012",
+    contribution: "Tamil actor whose long career spanned stage and cinema.",
+  },
+  {
+    id: "sc-krishnan",
+    era: "modern-public-cultural-icons",
+    name: "S. C. Krishnan",
+    period: "1929–1983",
+    contribution: "Tamil actor and playback singer known for his work in films and drama.",
+  },
+  {
+    id: "ms-sundari-bai",
+    era: "modern-public-cultural-icons",
+    name: "M. S. Sundari Bai",
+    period: "1923–2006",
+    contribution: "Tamil actress, singer and dancer remembered for her early film roles.",
+  },
+];
