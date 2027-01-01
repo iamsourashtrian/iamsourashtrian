@@ -56,7 +56,15 @@ export default function BooksPage() {
           <span className="block text-[10px] tracking-[.13em] text-clay">
             WITH GRATITUDE
           </span>
-          These books were digitized and shared by{" "}
+          These books are managed by{" "}  
+          <a
+            className="font-semibold text-moss underline decoration-[#b8c5bb] underline-offset-4 hover:text-clay"
+            href="https://subramanian-obula.blogspot.com/"
+            rel="noreferrer"
+            target="_blank"
+          >
+            Upamanyu Obulan.S.Subramanian
+          </a> were digitized and shared by{" "}
           <a
             className="font-semibold text-moss underline decoration-[#b8c5bb] underline-offset-4 hover:text-clay"
             href="https://archive.org/details/@kondaa_senthilkumar"

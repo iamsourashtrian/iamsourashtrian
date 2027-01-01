@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import Script from "next/script";
+import { ArrowUpRight } from "lucide-react";
 import SiteHeader from "@/components/site-header";
 import SunMark from "@/components/sun-mark";
 import { siteUrl } from "@/lib/site";
@@ -68,8 +69,8 @@ export default function RootLayout({
           <SiteHeader />
           <main>{children}</main>
           <footer className="border-t border-line px-[clamp(24px,7.15vw,112px)] pt-[38px] pb-[22px] max-[820px]:px-[5vw] max-[600px]:px-[23px] max-[600px]:pt-[30px]" id="about">
-            <div className="grid grid-cols-[minmax(220px,1.35fr)_repeat(3,minmax(130px,.65fr))] items-start gap-x-10 gap-y-8 max-[820px]:grid-cols-2 max-[600px]:grid-cols-1 max-[600px]:gap-y-7">
-            <div>
+            <div className="grid grid-cols-[minmax(190px,1.25fr)_repeat(4,minmax(110px,.7fr))] items-start gap-x-8 gap-y-8 max-[1100px]:grid-cols-3 max-[820px]:grid-cols-2 max-[600px]:grid-cols-1 max-[600px]:gap-y-7">
+            <div className="max-[1100px]:col-span-3 max-[820px]:col-span-2 max-[600px]:col-span-1">
               <Link
                 aria-label="I am sourashtrian home"
                 className="inline-flex items-center gap-[11px]"
@@ -111,6 +112,21 @@ export default function RootLayout({
               <Link className="text-[13px] text-moss hover:underline hover:underline-offset-4" href="/acceptable-use-policy">Acceptable use</Link>
               <Link className="text-[13px] text-moss hover:underline hover:underline-offset-4" href="/data-retention-policy">Data retention</Link>
               <Link className="text-[13px] text-moss hover:underline hover:underline-offset-4" href="/#community-feedback">Contact us</Link>
+            </nav>
+            <nav aria-label="Social media" className="grid content-start gap-[9px]">
+              <h2 className="mb-1 text-[11px] font-semibold tracking-[.13em] text-clay">SOCIAL</h2>
+              <a className="inline-flex items-center gap-1 text-[13px] text-moss hover:underline hover:underline-offset-4" href="https://www.instagram.com/iamsourashtrian" rel="noopener noreferrer" target="_blank">
+                Instagram <ArrowUpRight aria-hidden="true" size={13} />
+              </a>
+              <a className="inline-flex items-center gap-1 text-[13px] text-moss hover:underline hover:underline-offset-4" href="https://www.facebook.com/iamsourashtrian/" rel="noopener noreferrer" target="_blank">
+                Facebook <ArrowUpRight aria-hidden="true" size={13} />
+              </a>
+              <a className="inline-flex items-center gap-1 text-[13px] text-moss hover:underline hover:underline-offset-4" href="https://whatsapp.com/channel/0029VaF0V1SJkK7JFjyHMZ1y" rel="noopener noreferrer" target="_blank">
+                WhatsApp channel <ArrowUpRight aria-hidden="true" size={13} />
+              </a>
+              <a className="inline-flex items-center gap-1 text-[13px] text-moss hover:underline hover:underline-offset-4" href="https://www.linkedin.com/company/iamsourashtrian/" rel="noopener noreferrer" target="_blank">
+                LinkedIn <ArrowUpRight aria-hidden="true" size={13} />
+              </a>
             </nav>
             </div>
             <div className="mt-8 flex items-end justify-between gap-5 border-t border-line pt-4 max-[600px]:flex-col max-[600px]:items-start">

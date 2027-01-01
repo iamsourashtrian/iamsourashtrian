@@ -74,6 +74,12 @@ export const hallOfFameEntries: HallOfFameEntry[] = [
     period: "1843–1914 · born Ramabadran",
     contribution:
       "Vaishnava poet, mystic and performer from Madurai whose work remains part of the community’s devotional and cultural legacy.",
+    image:
+      "https://sannidhi.net/wp-content/uploads/2023/04/Sriman_Natana_Gopala_Nayaki_Swamigal0-.png",
+    imageAlt: "Sri man natana gopala nayaki swamigal",
+    imageSourceUrl:
+      "https://sannidhi.net/wp-content/uploads/2023/04/Sriman_Natana_Gopala_Nayaki_Swamigal0-.png",
+    imageCredit: "Sriman Natana Gopala Nayaki Swamigal Samadhi Brindavanam",
   },
   {
     id: "tm-ramarai",
@@ -82,6 +88,12 @@ export const hallOfFameEntries: HallOfFameEntry[] = [
     period: "Active early 20th century · 1908",
     contribution:
       "Sourashtra author and script advocate whose Vachana Ramayana and other works advanced Sourashtra as a literary language.",
+    image:
+      "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjW6nYTb9C-HysOSq_kIF_36HvhrtCfJbLjo0ivSbKWuo9rSuACm9MrBxTOPF2fWzLzGTy5bPiGVbh2YfusgS5p2ns8JAqc_roVMZ5mVzq1o2F71RZZOzm_61GKAdTeBVXlBIL5IhsD3Dtj/s640/raamarao.jpg",
+    imageAlt: "Portrait of T. M. Ramarai",
+    imageSourceUrl:
+      "https://sourashtralibrary.blogspot.com/2015/12/sourashtra-medhavi-sri-tmramarai-short.html",
+    imageCredit: "Sourashtra Library",
   },
   {
     id: "sankhu-ram",
@@ -150,6 +162,12 @@ export const hallOfFameEntries: HallOfFameEntry[] = [
     name: "Kaka Radhakrishnan",
     period: "1925–2012",
     contribution: "Tamil actor whose long career spanned stage and cinema.",
+    image:
+      "https://upload.wikimedia.org/wikipedia/ta/4/4d/Kaka_Rathakrishnan.jpeg",
+    imageAlt: "Portrait of Kaka Radhakrishnan",
+    imageSourceUrl:
+      "https://ta.wikipedia.org/wiki/%E0%AE%95%E0%AE%BE%E0%AE%95%E0%AE%BE_%E0%AE%87%E0%AE%B0%E0%AE%BE%E0%AE%A4%E0%AE%BE%E0%AE%95%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%B7%E0%AF%8D%E0%AE%A3%E0%AE%A9%E0%AF%8D",
+    imageCredit: "Tamil Wikipedia",
   },
   {
     id: "sc-krishnan",
@@ -157,6 +175,10 @@ export const hallOfFameEntries: HallOfFameEntry[] = [
     name: "S. C. Krishnan",
     period: "1929–1983",
     contribution: "Tamil actor and playback singer known for his work in films and drama.",
+    image: "https://upload.wikimedia.org/wikipedia/en/8/8a/S_c_krishnan.jpg",
+    imageAlt: "Portrait of S. C. Krishnan",
+    imageSourceUrl: "https://en.wikipedia.org/wiki/S._C._Krishnan",
+    imageCredit: "Wikipedia image supplied by the user",
   },
   {
     id: "ms-sundari-bai",
@@ -164,5 +186,11 @@ export const hallOfFameEntries: HallOfFameEntry[] = [
     name: "M. S. Sundari Bai",
     period: "1923–2006",
     contribution: "Tamil actress, singer and dancer remembered for her early film roles.",
+    image:
+      "https://static.toiimg.com/thumb/msid-105206863,imgsize-1288982,width-400,height-225,resizemode-72/105206863.jpg",
+    imageAlt: "Image of M. S. Sundari Bai",
+    imageSourceUrl:
+      "https://static.toiimg.com/thumb/msid-105206863,imgsize-1288982,width-400,height-225,resizemode-72/105206863.jpg",
+    imageCredit: "Times of India",
   },
 ];

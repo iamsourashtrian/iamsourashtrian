@@ -21,6 +21,9 @@ export default function HallOfFame({
   entries: HallOfFameEntry[];
 }) {
   const [query, setQuery] = useState("");
+  const [failedImages, setFailedImages] = useState<Set<string>>(
+    () => new Set(),
+  );
   const normalizedQuery = normalizeSearchText(query.trim());
   const filteredEntries = entries.filter((entry) =>
     normalizeSearchText(
@@ -92,17 +95,22 @@ export default function HallOfFame({
                     <li className="min-w-0" key={entry.id}>
                       <article className="h-full overflow-hidden border border-line bg-white transition-colors hover:border-moss">
                         <div className="relative aspect-[4/3] overflow-hidden bg-[#e8eee9]">
-                          {entry.image ? (
+                          {entry.image && !failedImages.has(entry.id) ? (
                             <Image
                               alt={entry.imageAlt ?? entry.name}
                               className="object-cover"
                               fill
+                              onError={() =>
+                                setFailedImages((failed) =>
+                                  new Set(failed).add(entry.id),
+                                )
+                              }
                               sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 350px"
                               src={entry.image}
                             />
                           ) : (
                             <div
-                              aria-label={`No freely licensed portrait available for ${entry.name}`}
+                              aria-label={`Image unavailable for ${entry.name}`}
                               className="flex h-full flex-col items-center justify-center gap-2 text-moss"
                               role="img"
                             >
