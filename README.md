@@ -40,7 +40,7 @@ pnpm start
 | `app/stories/[slug]/` | Individual story pages |
 | `app/discover/` | Story discovery page |
 | `app/gotras/` | Gotra directory and individual gotra pages |
-| `app/books/` | PDF download/view route |
+| `app/books/` | Searchable Sourashtra book library |
 | `components/` | Shared UI components |
 | `content/articles/` | Community stories in MDX |
 | `data/member-achievements.ts` | Member achievement entries |
@@ -48,9 +48,10 @@ pnpm start
 | `lib/articles.ts` | Article metadata and loading helpers |
 | `public/images/` | Images served directly by the site |
 
-The `/books` route expects the file `Books/Sourashtra Gotra Kando .pdf` at the
-repository root. Keep that file in place if the route should be available in
-production.
+The book library links to PDF files hosted by Internet Archive. The legacy
+`/books/download` route expects `Books/Sourashtra Gotra Kando .pdf` at the
+repository root; keep that file in place if this download should be available
+in production.
 
 ## Contributing
 
