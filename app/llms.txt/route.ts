@@ -18,6 +18,7 @@ export async function GET() {
 - [Sabhas](${siteUrl}/sabhas): Community sabha directory
 - [Books](${siteUrl}/books): Books and reference material
 - [Member achievements](${siteUrl}/member-achievements): Community member achievements
+- [Hall of fame](${siteUrl}/hall-of-fame): Sourashtra community members and their achievements
 
 ## Stories
 
